@@ -25,9 +25,9 @@ export default function ProjectCard({
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {tech.map((t, i) => (
+        {tech.map((t) => (
           <span
-            key={i}
+            key={t}
             className="
               rounded-full border border-white/10 bg-white/5
               px-2.5 py-1 text-xs text-white/80
@@ -54,7 +54,6 @@ export default function ProjectCard({
             "
             aria-label={`Open GitHub repo for ${title}`}
           >
-            {/* simple GH mark */}
             <svg
               width="16"
               height="16"
@@ -102,7 +101,6 @@ export default function ProjectCard({
         )}
       </div>
 
-      {/* subtle highlight ring on hover */}
       <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/10 group-hover:ring-accent/40" />
     </article>
   );

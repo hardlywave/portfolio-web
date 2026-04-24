@@ -1,15 +1,12 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-    images: {
-        domains: ["localhost"],
-        remotePatterns: [
-            {
-                protocol: "https",
-                hostname: "hardlywave",
-                port: "",
-            },
-        ],
-    },
+const nextConfig: import("next").NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "localhost",
+      },
+    ],
+  },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

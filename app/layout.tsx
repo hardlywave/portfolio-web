@@ -8,10 +8,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteDescription =
+  "Portfolio of Denis Timofeenko — Frontend-focused Software Engineer skilled in React, Next.js, and TypeScript. Building scalable web applications and exploring backend and cloud technologies.";
+
 export const metadata: Metadata = {
   title: "Denis Timofeenko | Software Engineer Portfolio",
-  description:
-    "Portfolio of Denis Timofeenko — Frontend-focused Software Engineer skilled in React, Next.js, and TypeScript. Building scalable web applications and exploring backend and cloud technologies.",
+  description: siteDescription,
   keywords: [
     "Denis Timofeenko",
     "Software Engineer",
@@ -23,6 +25,18 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   authors: [{ name: "Denis Timofeenko" }],
+  openGraph: {
+    title: "Denis Timofeenko | Software Engineer Portfolio",
+    description: siteDescription,
+    siteName: "Denis Timofeenko Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Denis Timofeenko | Software Engineer Portfolio",
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({

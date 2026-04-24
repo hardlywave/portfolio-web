@@ -1,15 +1,24 @@
 @import "tailwindcss";
 
-
-:root{
-    --bg:#0b1220;
-    --fg:#e8f1ff;
-    --muted:#9fb4d1;
-    --primary:#4A6CF7;
-    --primary-700:#3b5ae0;
-    --accent:#ff4db8;
-    --card:#0e223b;
+:root {
+  --bg: #0b1220;
+  --fg: #e8f1ff;
+  --muted: #9fb4d1;
+  --primary: #4a6cf7;
+  --primary-700: #3b5ae0;
+  --accent: #ff4db8;
+  --cta-pink: #ff4db8;
+  --card: #0e223b;
 }
 
-html,body{background:var(--bg);color:var(--fg);}
-a{color:inherit;text-decoration:none}
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+}
+
+html, body { background: var(--bg); color: var(--fg); }
+a { color: inherit; text-decoration: none; }
