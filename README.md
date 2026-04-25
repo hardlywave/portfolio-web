@@ -1,4 +1,4 @@
-# Personal Portfolio — Denis Tsimafeyenka
+# Personal Portfolio - Denis Tsimafeyenka
 
 Personal portfolio website for **Denis Tsimafeyenka** (Denis Timofeenko), a software engineer working with React, Next.js, and TypeScript. Built as a single-page site that presents the bio, technical stack, featured projects, education, and contact information, with a downloadable CV.
 
@@ -15,15 +15,15 @@ A clean, fast, fully static portfolio built on the modern Next.js stack. The sit
 
 ## ✨ Sections & Features
 
-- **Hero** — name, role, short pitch, primary CTAs (Hire Me / View Projects), and avatar.
-- **"Trusted by"** — logos of companies associated with past work.
-- **Stats bar** — years of experience, number of projects, and number of tech stacks used.
-- **Technical Expertise** — three-column breakdown of Frontend, Backend, and DevOps skills.
-- **Projects** — featured work (MERN Blog Portfolio, Valorant Wikipedia, and more) presented through reusable `ProjectCard` components with tech-tag badges and links to GitHub + Live Demo.
-- **About Me** — short narrative section describing focus and direction.
-- **Education** — timeline of degrees (MSCS at SNHU, BS at BSUIR).
-- **Contact** — email and GitHub links.
-- **Download CV** — direct PDF download (`/cv.pdf`) served from `public/`.
+- **Hero** - name, role, short pitch, primary CTAs (Hire Me / View Projects), and avatar.
+- **"Trusted by"** - logos of companies associated with past work.
+- **Stats bar** - years of experience, number of projects, and number of tech stacks used.
+- **Technical Expertise** - three-column breakdown of Frontend, Backend, and DevOps skills.
+- **Projects** - featured work (MERN Blog Portfolio, Valorant Wikipedia, and more) presented through reusable `ProjectCard` components with tech-tag badges and links to GitHub + Live Demo.
+- **About Me** - short narrative section describing focus and direction.
+- **Education** - timeline of degrees (MSCS at SNHU, BS at BSUIR).
+- **Contact** - email and GitHub links.
+- **Download CV** - direct PDF download (`/cv.pdf`) served from `public/`.
 - **Responsive layout** with anchor-based in-page navigation.
 
 ---
@@ -31,20 +31,24 @@ A clean, fast, fully static portfolio built on the modern Next.js stack. The sit
 ## 🛠 Tech Stack
 
 **Framework & language**
+
 - [Next.js 15](https://nextjs.org/) (App Router) with [Turbopack](https://turbo.build/pack) for both dev and production builds
 - [React 19](https://react.dev/)
 - [TypeScript 5](https://www.typescriptlang.org/)
 
 **Styling**
+
 - [Tailwind CSS 4](https://tailwindcss.com/) via `@tailwindcss/postcss`
 - PostCSS + Autoprefixer
 - Global styles in `app/globals.css`
 
 **Tooling**
+
 - ESLint (`eslint-config-next`) + Prettier
 - Strict TypeScript types for content (`types/project.ts`, `types/stats.ts`)
 
 **Hosting**
+
 - Deployed on [Vercel](https://vercel.com/)
 
 ---
@@ -103,12 +107,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Available scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the Next.js dev server with Turbopack |
-| `npm run build` | Build for production with Turbopack |
-| `npm start` | Run the production build locally |
-| `npm run lint` | Lint the codebase with ESLint |
+| Command         | Description                                 |
+| --------------- | ------------------------------------------- |
+| `npm run dev`   | Start the Next.js dev server with Turbopack |
+| `npm run build` | Build for production with Turbopack         |
+| `npm start`     | Run the production build locally            |
+| `npm run lint`  | Lint the codebase with ESLint               |
 
 ---
 
@@ -117,9 +121,10 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 The site is deployed on **Vercel** with automatic builds on every push to `main`. Production URL: [hardlywave.vercel.app](https://hardlywave.vercel.app/).
 
 To deploy your own fork:
+
 1. Push the repository to your GitHub account.
 2. Import the project in the [Vercel dashboard](https://vercel.com/new).
-3. Accept the default Next.js build settings — no environment variables required.
+3. Accept the default Next.js build settings - no environment variables required.
 
 ---
 
@@ -133,7 +138,7 @@ The latest CV is bundled with the site and can be downloaded directly at:
 
 ## 👤 Contact
 
-**Denis Tsimafeyenka** — Software Engineer
+**Denis Tsimafeyenka** - Software Engineer
 
 - 📧 Email: [denistsimafeyenka@gmail.com](mailto:denistsimafeyenka@gmail.com)
 - 🐙 GitHub: [@hardlywave](https://github.com/hardlywave)

@@ -1,40 +1,45 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Orbitron, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const orbitron = Orbitron({
+  variable: "--font-orbitron",
   subsets: ["latin"],
+  weight: ["500", "700", "900"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 const siteDescription =
-  "Portfolio of Denis Timofeenko — Frontend-focused Software Engineer skilled in React, Next.js, and TypeScript. Building scalable web applications and exploring backend and cloud technologies.";
+  "Portfolio of Denis Tsimafeyenka - Frontend-focused Software Engineer skilled in React, Next.js, and TypeScript. Building scalable web applications and exploring backend and cloud technologies.";
 
 export const metadata: Metadata = {
-  title: "Denis Timofeenko | Software Engineer Portfolio",
+  title: "Denis Tsimafeyenka | Software Engineer",
   description: siteDescription,
   keywords: [
-    "Denis Timofeenko",
+    "Denis Tsimafeyenka",
     "Software Engineer",
     "Frontend Developer",
     "React",
     "Next.js",
     "TypeScript",
-    "Full-Stack Developer",
     "Portfolio",
   ],
-  authors: [{ name: "Denis Timofeenko" }],
+  authors: [{ name: "Denis Tsimafeyenka" }],
   openGraph: {
-    title: "Denis Timofeenko | Software Engineer Portfolio",
+    title: "Denis Tsimafeyenka | Software Engineer",
     description: siteDescription,
-    siteName: "Denis Timofeenko Portfolio",
+    siteName: "Denis Tsimafeyenka Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Denis Timofeenko | Software Engineer Portfolio",
+    title: "Denis Tsimafeyenka | Software Engineer",
     description: siteDescription,
   },
 };
@@ -43,9 +48,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen`}
+        className={`${orbitron.variable} ${jetbrainsMono.variable} antialiased`}
       >
         {children}
       </body>

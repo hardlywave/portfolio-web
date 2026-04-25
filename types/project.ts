@@ -4,4 +4,7 @@ export interface Project {
   tech: string[];
   github?: string;
   demo?: string;
+  repoName?: string;
+  imageUrl?: string;
+  readmeContent?: string;
 }
