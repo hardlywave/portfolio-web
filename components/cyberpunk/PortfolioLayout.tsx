@@ -4,7 +4,8 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 
-const Scene = dynamic(() => import("./Scene"), { ssr: false });
+const Scene      = dynamic(() => import("./Scene"),      { ssr: false });
+const SceneDebug = dynamic(() => import("./SceneDebug"), { ssr: false });
 
 const NAV = [
   { key: "hero",      label: "INTRO",     num: "01", href: "/" },
@@ -156,6 +157,8 @@ export default function PortfolioLayout({ children }: { children: React.ReactNod
           <div className="fx-glitch" ref={glitchRef} />
         </section>
       </div>
+
+      <SceneDebug />
     </>
   );
 }

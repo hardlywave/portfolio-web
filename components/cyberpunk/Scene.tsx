@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { SCENE_CONFIG } from "@/constants/sceneConfig";
+import { SCENE_CONFIG, SCENE_CONFIG_MOBILE } from "@/constants/sceneConfig";
 
 type Props = { moduleKey: string };
 
@@ -139,17 +139,23 @@ export default function Scene({ moduleKey }: Props) {
     let lx = 0,
       ly = 0,
       rx = 0,
-      ry = 0; // current lerped offsets
+      ry = 0;
     let t = 0;
     let raf: number;
+
+    const isMobileRef = { current: window.innerWidth < 768 };
+    const resizeForMobile = () => { isMobileRef.current = window.innerWidth < 768; };
+    window.addEventListener("resize", resizeForMobile);
 
     function tick() {
       raf = requestAnimationFrame(tick);
       t += 0.008;
 
-      // Camera lerp
+      // Camera lerp — debug override takes priority, then mobile/desktop config
       const mk = moduleRef.current;
-      const cfg = SCENE_CONFIG[mk] ?? SCENE_CONFIG.hero;
+      const configs = isMobileRef.current ? SCENE_CONFIG_MOBILE : SCENE_CONFIG;
+      const baseCfg = configs[mk] ?? configs.hero;
+      const cfg = window.__sceneOverride ?? baseCfg;
       const [tx, ty, tz] = cfg.camera;
       camera.position.x += (tx - camera.position.x) * 0.035;
       camera.position.y += (ty - camera.position.y) * 0.035;
@@ -210,6 +216,7 @@ export default function Scene({ moduleKey }: Props) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       renderer.dispose();
+      window.removeEventListener("resize", resizeForMobile);
     };
   }, []);
 
