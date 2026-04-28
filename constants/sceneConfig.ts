@@ -40,7 +40,7 @@ export const SCENE_CONFIG: Record<string, ModuleSceneConfig> = {
 
   projects: {
     camera: [0.0, 2.0, 15.0],
-    left: [-5.5, -7.0],
+    left: [-10.0, -7.0],
     right: [0.0, 5.0],
   },
 
