@@ -42,7 +42,7 @@ function extractTitle(markdown: string): string {
   for (const line of markdown.split("\n")) {
     const t = line.trim();
     if (t.startsWith("# ")) {
-      return t.replace(/^#\s+/, "").replace(/[*_`]/g, "").trim();
+      return t.replace(/^#\s+/, "").replace(/[*_`]/g, " ").trim();
     }
   }
   return "";
@@ -83,7 +83,7 @@ export async function fetchPortfolioRepos(): Promise<Project[]> {
       try {
         const repoRes = await fetch(
           `https://api.github.com/repos/${GITHUB_USERNAME}/${repoName}`,
-          { headers, next: { revalidate: 3600 } }
+          { headers, next: { revalidate: 3600 } },
         );
         if (repoRes.ok) repo = await repoRes.json();
       } catch {
@@ -93,7 +93,7 @@ export async function fetchPortfolioRepos(): Promise<Project[]> {
       try {
         const readmeRes = await fetch(
           `https://api.github.com/repos/${GITHUB_USERNAME}/${repoName}/readme`,
-          { headers, next: { revalidate: 3600 } }
+          { headers, next: { revalidate: 3600 } },
         );
         if (readmeRes.ok) {
           const raw = await readmeRes.json();
@@ -113,7 +113,9 @@ export async function fetchPortfolioRepos(): Promise<Project[]> {
             : [];
 
       return {
-        title: title || (repo ? repoNameToTitle(repo.name) : repoNameToTitle(repoName)),
+        title:
+          title ||
+          (repo ? repoNameToTitle(repo.name) : repoNameToTitle(repoName)),
         description: repo?.description || "No description available.",
         tech,
         github: repo?.html_url,
@@ -122,7 +124,7 @@ export async function fetchPortfolioRepos(): Promise<Project[]> {
         imageUrl: `https://opengraph.githubassets.com/1/${GITHUB_USERNAME}/${repoName}`,
         readmeContent: readmeContent || undefined,
       };
-    })
+    }),
   );
 
   return projects;

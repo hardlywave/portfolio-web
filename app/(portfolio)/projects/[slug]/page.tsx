@@ -1,8 +1,10 @@
 import { fetchPortfolioRepos } from "@/lib/github";
-import ModuleTransition from "@/components/cyberpunk/ModuleTransition";
-import ProjectsModule from "@/components/cyberpunk/modules/ProjectsModule";
+import ProjectPanel from "@/components/cyberpunk/modules/ProjectPanel";
+import { notFound } from "next/navigation";
 
 export const revalidate = 3600;
+
+const HUES = [190, 310, 270, 20, 150, 60, 120, 200, 300, 240];
 
 export async function generateStaticParams() {
   const projects = await fetchPortfolioRepos();
@@ -18,10 +20,10 @@ export default async function ProjectSlugPage({
 }) {
   const { slug } = await params;
   const projects = await fetchPortfolioRepos();
+  const idx = projects.findIndex((p) => p.repoName === slug);
+  const project = projects[idx];
 
-  return (
-    <ModuleTransition>
-      <ProjectsModule projects={projects} activeSlug={slug} />
-    </ModuleTransition>
-  );
+  if (!project) notFound();
+
+  return <ProjectPanel project={project} hue={HUES[idx % HUES.length]} />;
 }

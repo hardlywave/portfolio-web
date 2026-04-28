@@ -39,12 +39,17 @@ export default function HeroModule() {
         design.
       </div>
       <div className="hero-cta">
-        <Link href="/projects" className="btn primary">
-          VIEW_WORK →
-        </Link>
-        <Link href="/contact" className="btn">
-          OPEN_CHANNEL
-        </Link>
+        <Link href="/projects" className="btn primary">VIEW_WORK →</Link>
+        <Link href="/contact" className="btn">OPEN_CHANNEL</Link>
+        <a
+          href="/cv.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn"
+          style={{ borderColor: "rgba(176,107,255,0.45)", color: "var(--neon-3)" }}
+        >
+          DOWNLOAD_CV ↓
+        </a>
       </div>
       <div className="hero-stats">
         <div className="hero-stat">

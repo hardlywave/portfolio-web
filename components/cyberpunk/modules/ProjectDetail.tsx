@@ -146,6 +146,13 @@ function AnimatedPlaceholder({ title }: { title: string }) {
 export default function ProjectDetail({ project }: { project: Project }) {
   return (
     <div className="module-inner">
+      <Link
+        href={`/projects/${project.repoName}`}
+        className="btn"
+        style={{ whiteSpace: "nowrap", alignSelf: "flex-start" }}
+      >
+        ← BACK
+      </Link>
       <div className="mod-head">
         <div>
           <div className="mod-eyebrow">&gt; 03 // PROJECT.DETAIL</div>
@@ -155,17 +162,9 @@ export default function ProjectDetail({ project }: { project: Project }) {
             </span>
           </div>
         </div>
-        <Link
-          href={`/projects/${project.repoName}`}
-          className="btn"
-          style={{ whiteSpace: "nowrap", alignSelf: "flex-end" }}
-        >
-          ← BACK
-        </Link>
       </div>
 
-      <div className="detail-grid"
-      >
+      <div className="detail-grid">
         {/* Left — animated visual + meta */}
         <div
           style={{

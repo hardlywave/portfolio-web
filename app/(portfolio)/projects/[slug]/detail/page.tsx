@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { fetchPortfolioRepos } from "@/lib/github";
-import ModuleTransition from "@/components/cyberpunk/ModuleTransition";
 import ProjectDetail from "@/components/cyberpunk/modules/ProjectDetail";
 
 export const revalidate = 3600;
@@ -23,9 +22,5 @@ export default async function ProjectDetailPage({
 
   if (!project) notFound();
 
-  return (
-    <ModuleTransition>
-      <ProjectDetail project={project} />
-    </ModuleTransition>
-  );
+  return <ProjectDetail project={project} />;
 }
