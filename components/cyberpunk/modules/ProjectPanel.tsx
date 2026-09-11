@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Project } from "@/types/project";
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
 
 function ProjectArt({ hue }: { hue: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -54,15 +55,18 @@ function ProjectArt({ hue }: { hue: number }) {
   return <canvas ref={ref} style={{ width: "100%", height: "100%", display: "block" }} />;
 }
 
+/** `fonts` overrides the global font roles for this module only. */
 export default function ProjectPanel({
   project,
   hue,
+  fonts,
 }: {
   project: Project;
   hue: number;
+  fonts?: FontOverrides;
 }) {
   return (
-    <div className="proj-detail">
+    <div {...moduleFontProps(fonts, "proj-detail")}>
       <div className="proj-info">
         <div className="sub">{project.tech.slice(0, 2).join(" · ") || "PROJECT"}</div>
         <div className="ttl">{project.title}</div>

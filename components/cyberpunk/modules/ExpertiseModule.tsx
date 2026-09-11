@@ -1,3 +1,5 @@
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
+
 const EXPERTISE = [
   {
     num: "001",
@@ -43,9 +45,10 @@ const EXPERTISE = [
   },
 ];
 
-export default function ExpertiseModule() {
+/** `fonts` overrides the global font roles for this module only. */
+export default function ExpertiseModule({ fonts }: { fonts?: FontOverrides }) {
   return (
-    <div className="module-inner">
+    <div {...moduleFontProps(fonts, "module-inner")}>
       <div className="mod-head">
         <div>
           <div className="mod-eyebrow">&gt; 02 // CAPABILITY.MATRIX</div>

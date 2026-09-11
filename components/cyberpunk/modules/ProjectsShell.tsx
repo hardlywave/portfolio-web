@@ -2,13 +2,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Project } from "@/types/project";
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
 
+/** `fonts` overrides the global font roles for this module only. */
 export default function ProjectsShell({
   projects,
   children,
+  fonts,
 }: {
   projects: Project[];
   children: React.ReactNode;
+  fonts?: FontOverrides;
 }) {
   const pathname = usePathname();
   const isDetail = pathname.endsWith("/detail");
@@ -20,7 +24,7 @@ export default function ProjectsShell({
   const displayIdx = Math.max(0, projects.findIndex((p) => p.repoName === activeSlug));
 
   return (
-    <div className="module-inner">
+    <div {...moduleFontProps(fonts, "module-inner")}>
       <div className="mod-head">
         <div>
           <div className="mod-eyebrow">&gt; 03 // CASE.ARCHIVE</div>

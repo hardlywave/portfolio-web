@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
 
 const Scene      = dynamic(() => import("./Scene"),      { ssr: false });
 const SceneDebug = dynamic(() => import("./SceneDebug"), { ssr: false });
@@ -24,7 +25,14 @@ function pathnameToModule(p: string): string {
   return "hero";
 }
 
-export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
+/** `fonts` overrides the global font roles for the whole shell (nav + HUD). */
+export default function PortfolioLayout({
+  children,
+  fonts,
+}: {
+  children: React.ReactNode;
+  fonts?: FontOverrides;
+}) {
   const pathname  = usePathname();
   const router    = useRouter();
   const glitchRef = useRef<HTMLDivElement>(null);
@@ -83,7 +91,7 @@ export default function PortfolioLayout({ children }: { children: React.ReactNod
         </div>
       )}
 
-      <div id="app" className="crt">
+      <div id="app" {...moduleFontProps(fonts, "crt")}>
         <header className="topnav" style={{ position: "relative" }}>
           <div className="brand">
             <span className="mark" />

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
 
 const CHANNELS = [
   { label: "MAIL",     val: "denistsimafeyenka@gmail.com", href: "mailto:denistsimafeyenka@gmail.com" },
@@ -7,7 +8,8 @@ const CHANNELS = [
   { label: "LINKEDIN", val: "in/denis-tsimafeyenka",        href: "https://www.linkedin.com/in/denis-tsimafeyenka/" },
 ];
 
-export default function ContactModule() {
+/** `fonts` overrides the global font roles for this module only. */
+export default function ContactModule({ fonts }: { fonts?: FontOverrides }) {
   const [sent, setSent] = useState(false);
 
   function onSubmit(e: React.FormEvent) {
@@ -17,7 +19,7 @@ export default function ContactModule() {
   }
 
   return (
-    <div className="module-inner">
+    <div {...moduleFontProps(fonts, "module-inner")}>
       <div className="mod-head">
         <div>
           <div className="mod-eyebrow">&gt; 04 // TRANSMISSION</div>

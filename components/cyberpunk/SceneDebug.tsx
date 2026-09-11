@@ -184,7 +184,7 @@ right:  [${right.map((v) => v.toFixed(1)).join(", ")}],`;
     borderRight: "none",
     opacity: 0.9,
     padding: "12px 14px",
-    fontFamily: "var(--font-jetbrains-mono), monospace",
+    fontFamily: "var(--font-mono)",
     backdropFilter: "blur(8px)",
   };
 
@@ -206,7 +206,7 @@ right:  [${right.map((v) => v.toFixed(1)).join(", ")}],`;
           letterSpacing: "0.3em",
           padding: "6px 10px",
           cursor: "pointer",
-          fontFamily: "var(--font-jetbrains-mono), monospace",
+          fontFamily: "var(--font-mono)",
         }}
       >
         PLAY WITH `
@@ -324,7 +324,7 @@ right:  [${right.map((v) => v.toFixed(1)).join(", ")}],`;
           padding: "7px 0",
           cursor: "pointer",
           transition: "all 200ms ease",
-          fontFamily: "var(--font-jetbrains-mono), monospace",
+          fontFamily: "var(--font-mono)",
         }}
       >
         {copied ? "✓ COPIED" : "COPY CONFIG →"}

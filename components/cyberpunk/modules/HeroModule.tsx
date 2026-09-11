@@ -2,8 +2,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { trustedCompanies } from "@/constants/data";
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
 
-export default function HeroModule() {
+/** `fonts` overrides the global font roles for this module only. */
+export default function HeroModule({ fonts }: { fonts?: FontOverrides }) {
   const [time, setTime] = useState("");
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-US", {
@@ -22,18 +24,18 @@ export default function HeroModule() {
   }, []);
 
   return (
-    <div className="module-inner hero-inner">
+    <div {...moduleFontProps(fonts, "module-inner hero-inner")}>
       <span className="frame-bg" />
       <span className="corner-tr" />
       <span className="corner-bl" />
-      <div className="hero-tag">&gt; OPERATOR // FRONT-END ENGINEER</div>
+      <div className="hero-tag">&gt; OPERATOR // SOFTWARE ENGINEER</div>
       <div>
         <div className="hero-name">
-          DENNIS <span className="accent">TSIMAFEYENKA</span>_
+          DENIS <span className="accent">TSIMAFEYENKA</span>
         </div>
       </div>
       <div className="hero-role">
-        Front-end engineer specializing in React, Next.js, and TypeScript -
+        Software engineer specializing in React, Next.js, and TypeScript -
         expanding into backend architecture and cloud deployment. Master&apos;s
         in CS (in progress). Passionate about clean UI, performance, and system
         design.
@@ -43,7 +45,7 @@ export default function HeroModule() {
           VIEW_WORK →
         </Link>
         <Link href="/contact" className="btn">
-          OPEN_CHANNEL
+          CONTACT_ME →
         </Link>
         <a
           href="/cv.pdf"

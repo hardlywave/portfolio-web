@@ -1,18 +1,6 @@
 import type { Metadata } from "next";
-import { Orbitron, JetBrains_Mono } from "next/font/google";
+import { FONT_CLASSNAMES, GLOBAL_FONTS, fontVars } from "@/constants/fonts";
 import "./globals.css";
-
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
-  subsets: ["latin"],
-  weight: ["500", "700", "900"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
 
 const siteDescription =
   "Portfolio of Denis Tsimafeyenka - Frontend-focused Software Engineer skilled in React, Next.js, and TypeScript. Building scalable web applications and exploring backend and cloud technologies.";
@@ -49,8 +37,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      {/* Fonts live in constants/fonts.ts — the role variables set here are the
+          site-wide default that every module inherits unless it overrides it. */}
       <body
-        className={`${orbitron.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${FONT_CLASSNAMES} antialiased`}
+        style={fontVars(GLOBAL_FONTS)}
       >
         {children}
       </body>

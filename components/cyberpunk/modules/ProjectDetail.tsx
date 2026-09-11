@@ -4,6 +4,7 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Project } from "@/types/project";
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
 
 function AnimatedPlaceholder({ title }: { title: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -95,7 +96,7 @@ function AnimatedPlaceholder({ title }: { title: string }) {
       >
         <div
           style={{
-            fontFamily: "var(--font-orbitron), sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(9px, 1vw, 12px)",
             letterSpacing: "0.3em",
             color: "var(--neon-2)",
@@ -143,9 +144,16 @@ function AnimatedPlaceholder({ title }: { title: string }) {
   );
 }
 
-export default function ProjectDetail({ project }: { project: Project }) {
+/** `fonts` overrides the global font roles for this module only. */
+export default function ProjectDetail({
+  project,
+  fonts,
+}: {
+  project: Project;
+  fonts?: FontOverrides;
+}) {
   return (
-    <div className="module-inner">
+    <div {...moduleFontProps(fonts, "module-inner")}>
       <Link
         href={`/projects/${project.repoName}`}
         className="btn"
@@ -275,7 +283,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 h1: ({ children }) => (
                   <div
                     style={{
-                      fontFamily: "var(--font-orbitron), sans-serif",
+                      fontFamily: "var(--font-display)",
                       fontSize: "1.1em",
                       color: "var(--neon-2)",
                       marginBottom: 14,
@@ -290,7 +298,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 h2: ({ children }) => (
                   <div
                     style={{
-                      fontFamily: "var(--font-orbitron), sans-serif",
+                      fontFamily: "var(--font-display)",
                       fontSize: "0.85em",
                       color: "var(--neon-1)",
                       marginBottom: 10,

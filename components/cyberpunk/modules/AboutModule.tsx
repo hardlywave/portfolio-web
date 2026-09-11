@@ -1,3 +1,5 @@
+import { moduleFontProps, type FontOverrides } from "@/constants/fonts";
+
 const TIMELINE = [
   {
     year: "2025 - NOW",
@@ -31,9 +33,10 @@ const TIMELINE = [
   },
 ];
 
-export default function AboutModule() {
+/** `fonts` overrides the global font roles for this module only. */
+export default function AboutModule({ fonts }: { fonts?: FontOverrides }) {
   return (
-    <div className="module-inner">
+    <div {...moduleFontProps(fonts, "module-inner")}>
       <div className="mod-head">
         <div>
           <div className="mod-eyebrow">&gt; 05 // OPERATOR.DOSSIER</div>

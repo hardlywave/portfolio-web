@@ -12,6 +12,10 @@
   --scanline-opacity: 0.06;
   --glitch-amount: 1;
 
+  /* Frosted glass — no fill, no frame, just blur strength */
+  --panel-blur: 16px; /* panel behind the module */
+  --glass-blur: 10px; /* module inner card */
+
   /* Tailwind theme compat */
   --color-background: var(--bg);
   --color-foreground: var(--fg);
@@ -39,8 +43,9 @@ html,
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family:
-    var(--font-jetbrains-mono), "IBM Plex Mono", ui-monospace, monospace;
+  /* Role variables come from constants/fonts.ts (set on <body> in layout.tsx),
+     and can be overridden per module through the `fonts` prop. */
+  font-family: var(--font-body);
   font-size: 14px;
   overflow: hidden;
   height: 100vh;
@@ -55,7 +60,7 @@ a {
 }
 
 .display {
-  font-family: var(--font-orbitron), "Rajdhani", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -154,7 +159,7 @@ a {
   flex-shrink: 0;
 }
 .topnav .brand .word {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 15px;
   color: var(--neon-2);
@@ -178,7 +183,7 @@ a {
   background: transparent;
   border: 1px solid transparent;
   color: var(--fg-dim);
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.3em;
   padding: 10px 18px;
@@ -320,7 +325,23 @@ a {
   opacity: 1;
   transform: translateZ(0) rotateY(0deg);
   pointer-events: auto;
-  filter: blur(0);
+  /* `none`, not blur(0): any filter value would make this element a backdrop
+     root and kill the backdrop-filter of the panel below. */
+  filter: none;
+}
+/* Frosted grey panel filling the inner area of the active module (the box
+   inside .module's padding). Sits behind the module content and blurs the
+   3D scene so text stays readable. Tune it with the --panel-* variables. */
+.module.active::before {
+  content: "";
+  position: absolute;
+  inset: 28px 28px 32px;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(var(--panel-blur)) saturate(120%);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .module.exit-left {
   opacity: 0;
@@ -332,12 +353,19 @@ a {
   transform: translateZ(-200px) translateX(80px) rotateY(25deg);
   filter: blur(10px);
 }
+/* Glass card — blur only, no fill and no frame. */
 .module-inner {
   width: min(1200px, 92%);
   height: min(82%, 760px);
   display: flex;
   flex-direction: column;
   gap: 18px;
+  padding: 22px 24px;
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* ============ SHARED MODULE STYLES ============ */
@@ -355,7 +383,7 @@ a {
   text-shadow: 0 0 6px rgba(255, 43, 214, 0.6);
 }
 .mod-title {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(36px, 5vw, 56px);
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -392,8 +420,8 @@ a {
 }
 
 .btn {
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   letter-spacing: 0.3em;
   padding: 12px 18px;
   background: transparent;
@@ -481,10 +509,11 @@ a {
 .hero-inner .frame-bg {
   position: absolute;
   inset: 0;
+  /* Kept very light — the glass card would look muddy under a strong vignette */
   background: radial-gradient(
     60% 60% at 50% 50%,
-    rgba(5, 6, 10, 0.85),
-    rgba(5, 6, 10, 0.55) 70%,
+    rgba(5, 6, 10, 0.25),
+    rgba(5, 6, 10, 0.12) 70%,
     transparent 100%
   );
   z-index: -1;
@@ -496,7 +525,7 @@ a {
   text-transform: uppercase;
 }
 .hero-name {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(42px, 6.5vw, 96px);
   line-height: 0.92;
@@ -537,7 +566,7 @@ a {
   background: linear-gradient(180deg, rgba(0, 240, 255, 0.04), transparent);
 }
 .hero-stat .v {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: 26px;
   color: var(--neon-2);
   text-shadow: 0 0 8px var(--neon-2);
@@ -612,13 +641,13 @@ a {
   opacity: 0.5;
 }
 .expert-card .num {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: 11px;
   color: var(--neon-1);
   letter-spacing: 0.3em;
 }
 .expert-card h3 {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: 18px;
   margin-top: 8px;
   color: var(--fg);
@@ -681,7 +710,7 @@ a {
   border-left: 2px solid transparent;
   color: var(--fg-dim);
   padding: 12px;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.15em;
   cursor: pointer;
@@ -741,7 +770,7 @@ a {
   color: var(--neon-1);
 }
 .proj-info .ttl {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(20px, 2.5vw, 30px);
   color: var(--fg);
   letter-spacing: 0.02em;
@@ -795,7 +824,7 @@ a {
   flex: 1;
 }
 .contact-left .kicker {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(28px, 3.5vw, 44px);
   line-height: 1.05;
   color: var(--fg);
@@ -879,7 +908,7 @@ a {
   border: 1px solid rgba(0, 240, 255, 0.18);
   color: var(--fg);
   padding: 10px 12px;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   outline: none;
   transition: border-color 160ms ease;
@@ -950,7 +979,7 @@ a {
   transform: rotate(45deg);
 }
 .tl-year {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: 12px;
   color: var(--neon-2);
   letter-spacing: 0.2em;
@@ -1047,7 +1076,7 @@ a {
   pointer-events: none;
 }
 .boot .b-title {
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-display);
   font-size: 22px;
   color: var(--neon-2);
   letter-spacing: 0.4em;
@@ -1137,7 +1166,7 @@ a {
   align-items: center;
   gap: 12px;
   padding: 14px 24px;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.3em;
   color: var(--fg-dim);
@@ -1169,28 +1198,53 @@ a {
 
 /* --- Force hero name to wrap at intermediate widths (fixes 953px one-line bug) --- */
 @media (min-width: 769px) and (max-width: 1200px) {
-  .hero-name { font-size: clamp(48px, 7.5vw, 84px); }
+  .hero-name {
+    font-size: clamp(48px, 7.5vw, 84px);
+  }
 }
 
 /* --- Tablet (769–1024px) --- */
 @media (min-width: 769px) and (max-width: 1024px) {
-  .expertise-grid  { grid-template-columns: repeat(2, 1fr); }
-  .hero-stats      { grid-template-columns: repeat(2, 1fr); }
-  .contact-grid    { grid-template-columns: 1fr; overflow-y: auto; }
-  .about-grid      { grid-template-columns: 1fr; overflow-y: auto; }
+  .expertise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
 }
 
 /* --- Mobile (≤ 768px) --- */
 @media (max-width: 768px) {
   /* Navbar */
-  .topnav                { grid-template-columns: auto 1fr auto; padding: 0 16px; }
-  .topnav .top-nav       { display: none; }
-  .topnav .status        { display: none; }
-  .topnav .brand .sub    { display: none; }
-  .mobile-menu-btn       { display: flex; }
+  .topnav {
+    grid-template-columns: auto 1fr auto;
+    padding: 0 16px;
+  }
+  .topnav .top-nav {
+    display: none;
+  }
+  .topnav .status {
+    display: none;
+  }
+  .topnav .brand .sub {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: flex;
+  }
 
   /* Hide HUD */
-  .hud-corner { display: none; }
+  .hud-corner {
+    display: none;
+  }
 
   /* Module — allow scrolling when content overflows */
   .module {
@@ -1199,76 +1253,169 @@ a {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
+  /* The module scrolls here and the absolute panel can't follow the content,
+     so it is dropped — the glass card on .module-inner grows with the content
+     and carries the readable backdrop on its own. */
+  .module.active::before {
+    display: none;
+  }
   .module-inner {
     width: 100%;
-    height: auto;      /* remove fixed height so content can grow */
+    height: auto; /* remove fixed height so content can grow */
     min-height: 0;
     gap: 12px;
+    padding: 16px 14px;
   }
 
   /* Module titles */
-  .mod-title { font-size: clamp(26px, 8vw, 40px); }
+  .mod-title {
+    font-size: clamp(26px, 8vw, 40px);
+  }
 
   /* Hero */
-  .hero-inner   { padding: 20px 16px; gap: 12px; width: 100%; }
-  .hero-name    { font-size: clamp(36px, 10vw, 60px); }
-  .hero-role    { font-size: 13px; }
-  .hero-stats   { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-  .hero-stat .v { font-size: 20px; }
-  .hero-cta     { flex-wrap: wrap; }
-  .trusted-line { gap: 8px; }
+  .hero-inner {
+    padding: 20px 16px;
+    gap: 12px;
+    width: 100%;
+  }
+  .hero-name {
+    font-size: clamp(36px, 10vw, 60px);
+  }
+  .hero-role {
+    font-size: 13px;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .hero-stat .v {
+    font-size: 20px;
+  }
+  .hero-cta {
+    flex-wrap: wrap;
+  }
+  .trusted-line {
+    gap: 8px;
+  }
 
   /* Expertise — single column, compact cards */
-  .expertise-grid    { grid-template-columns: 1fr; }
-  .expert-card       { padding: 12px 14px; }
-  .expert-card h3    { font-size: 15px; margin-top: 6px; }
-  .expert-card p     { font-size: 11px; margin-top: 8px; }
-  .expert-card .tags { gap: 4px; margin-top: 10px; }
-  .expert-card .tag  { font-size: 8px; padding: 2px 5px; }
-  .expert-card .level { margin-top: 10px; }
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+  .expert-card {
+    padding: 12px 14px;
+  }
+  .expert-card h3 {
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .expert-card p {
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  .expert-card .tags {
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .expert-card .tag {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+  .expert-card .level {
+    margin-top: 10px;
+  }
 
   /* Projects */
-  .projects-wrap { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .projects-wrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
   .proj-list {
     flex-direction: row;
     overflow-x: auto;
     overflow-y: hidden;
     border-right: none;
-    border-bottom: 1px solid rgba(0,240,255,0.12);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.12);
     padding-right: 0;
     padding-bottom: 8px;
     gap: 4px;
     flex-shrink: 0;
   }
-  .proj-tab       { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; padding: 8px 10px; }
-  .proj-tab.active { border-left-color: transparent; border-bottom-color: var(--neon-2); }
-  .proj-detail    { grid-template-columns: 1fr; }
-  .proj-art       { display: none; }
+  .proj-tab {
+    white-space: nowrap;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 10px;
+  }
+  .proj-tab.active {
+    border-left-color: transparent;
+    border-bottom-color: var(--neon-2);
+  }
+  .proj-detail {
+    grid-template-columns: 1fr;
+  }
+  .proj-art {
+    display: none;
+  }
 
   /* Contact */
-  .contact-grid          { grid-template-columns: 1fr; }
-  .contact-left .kicker  { font-size: clamp(22px, 6vw, 36px); }
-  .channels              { margin-top: 14px; }
-  .channel               { grid-template-columns: 70px 1fr auto; }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-left .kicker {
+    font-size: clamp(22px, 6vw, 36px);
+  }
+  .channels {
+    margin-top: 14px;
+  }
+  .channel {
+    grid-template-columns: 70px 1fr auto;
+  }
 
   /* About */
-  .about-grid { grid-template-columns: 1fr; }
-  .timeline   { margin-top: 8px; }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .timeline {
+    margin-top: 8px;
+  }
 
   /* Detail page */
-  .detail-grid { grid-template-columns: 1fr; }
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
 
   /* Boot */
-  .boot .b-title { font-size: 16px; letter-spacing: 0.25em; }
+  .boot .b-title {
+    font-size: 16px;
+    letter-spacing: 0.25em;
+  }
 }
 
 /* --- Small mobile (≤ 480px) --- */
 @media (max-width: 480px) {
-  .topnav            { padding: 0 12px; }
-  .topnav .brand .word { font-size: 12px; letter-spacing: 0.2em; }
-  .module            { padding: 12px 12px 20px; }
-  .hero-stats        { gap: 6px; }
-  .hero-cta .btn     { padding: 10px 14px; font-size: 10px; }
-  .contact-form      { padding: 14px; }
-  .expert-card       { padding: 10px 12px; }
+  .topnav {
+    padding: 0 12px;
+  }
+  .topnav .brand .word {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+  .module {
+    padding: 12px 12px 20px;
+  }
+  .hero-stats {
+    gap: 6px;
+  }
+  .hero-cta .btn {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+  .contact-form {
+    padding: 14px;
+  }
+  .expert-card {
+    padding: 10px 12px;
+  }
 }
